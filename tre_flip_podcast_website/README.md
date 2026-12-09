@@ -50,3 +50,9 @@ Keep the existing Cloudflare Pages environment variable `PODCAST_RSS_URL` unchan
 - Added the official Spotify and Apple Podcasts show URLs to `config.js`.
 - Updated platform call-to-action labels for active listening destinations.
 - Preserved the existing RSS proxy and episode detail Pages Functions.
+
+
+## Version 6
+- Corrected mobile episode archive artwork to square, fully visible thumbnails.
+- Kept desktop layout unchanged.
+- Limited mobile episode descriptions to four lines to keep cards compact.

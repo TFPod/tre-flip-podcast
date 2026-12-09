@@ -50,3 +50,32 @@
 .listen-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-bottom:35px}
 .platform-disabled{cursor:not-allowed}
 @media(max-width:720px){.featured{padding-top:65px;padding-bottom:70px}.featured-heading{display:block}.featured-heading h2{font-size:65px}.featured-card{grid-template-columns:1fr}.featured-image-wrap,.featured-image,.featured-placeholder{min-height:230px;height:230px}.featured-placeholder span{font-size:78px}.featured-content{padding:22px}.featured-content h3{font-size:38px}.listen-intro{margin-top:-10px}.listen-actions{gap:16px}}
+
+
+/* Version 6: mobile episode artwork correction */
+@media(max-width:720px){
+  .episode{
+    grid-template-columns:112px minmax(0,1fr);
+    align-items:start;
+  }
+  .episode img{
+    display:block;
+    width:112px;
+    height:112px;
+    min-height:0;
+    aspect-ratio:1 / 1;
+    object-fit:contain;
+    align-self:start;
+    background:#d3cbb9;
+  }
+  .episode-body{
+    min-width:0;
+    padding:12px;
+  }
+  .episode p{
+    display:-webkit-box;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:4;
+    overflow:hidden;
+  }
+}
