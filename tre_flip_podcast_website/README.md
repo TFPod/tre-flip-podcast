@@ -6,7 +6,7 @@ Responsive skate-magazine-inspired podcast site hosted on Cloudflare Pages.
 - Responsive vintage skate editorial homepage
 - Spotify/Anchor RSS episode archive (up to 30 recent episodes)
 - Embedded audio player on episode cards
-- Individual episode URLs at `/episode/<slug>` with artwork, metadata, and full audio player
+- Individual episode URLs at `/episode/<slug>` (Cloudflare Pages Function) with artwork, metadata, and full audio player
 - Dynamic episode pages served by Cloudflare Pages Functions
 - Platform/social link slots in `config.js`
 - RSS proxy at `/api/feed`
