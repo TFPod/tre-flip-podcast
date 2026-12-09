@@ -16,7 +16,7 @@
   <header class="site-header wrap">
     <a class="wordmark" href="#" aria-label="Tre Flip Podcast home"><span class="mark">TF</span><span>TRE FLIP<br><small>PODCAST</small></span></a>
     <nav><a href="#episodes">EPISODES</a><a href="#about">ABOUT</a><a href="#listen">LISTEN</a></nav>
-    <a class="header-cta" href="#episodes">LATEST DROP ↘</a>
+    <a class="header-cta" href="#featured">LATEST DROP ↘</a>
   </header>
   <main>
     <section class="hero wrap">
@@ -24,7 +24,7 @@
         <p class="eyebrow">THE SHOW THAT TAKES THE LONG WAY HOME</p>
         <h1>JUST KEEP<br><em>ROLLING.</em></h1>
         <p class="intro">A laid-back podcast about skateboarding, creativity, games, and the stuff that happens in between. Pull up a chair. Stay a while.</p>
-        <div class="hero-actions"><a class="button dark" href="#episodes">HEAR THE LATEST EPISODE ↘</a><a class="text-link" href="#about">WHAT'S THIS ALL ABOUT?</a></div>
+        <div class="hero-actions"><a class="button dark" href="#featured">HEAR THE LATEST EPISODE ↘</a><a class="text-link" href="#about">WHAT'S THIS ALL ABOUT?</a></div>
       </div>
       <div class="hero-art" aria-label="Illustrated skate-inspired graphic">
         <div class="sun"></div><div class="scribble">NO<br>BIG<br>DEAL.</div>
@@ -34,7 +34,11 @@
       </div>
       <div class="hero-foot"><span>COLBY, KANSAS / EVERYWHERE</span><span>SCROLL TO EXPLORE ↓</span></div>
     </section>
-    <section class="latest-band"><div class="wrap band-inner"><span class="band-label">NOW PLAYING</span><span id="latest-band-title">THE TRE FLIP PODCAST</span><a href="#episodes">GO TO EPISODES ↗</a></div></section>
+    <section class="latest-band"><div class="wrap band-inner"><span class="band-label">NOW PLAYING</span><span id="latest-band-title">THE TRE FLIP PODCAST</span><a href="#featured">MEET THE LATEST EPISODE ↗</a></div></section>
+    <section class="featured wrap" id="featured" aria-labelledby="featured-heading">
+      <div class="featured-heading"><div><p class="eyebrow">START HERE</p><h2 id="featured-heading">THE LATEST<br><em>DROP.</em></h2></div><p class="section-note">New around here? Start with the newest episode. Press play and see where it goes.</p></div>
+      <div id="featured-episode" class="featured-card" aria-live="polite"><div class="featured-placeholder"><span>TF</span></div><div class="featured-content"><span class="featured-kicker">LOADING THE LATEST EPISODE</span><h3>One sec — finding the newest episode.</h3><p>The latest episode will show up here automatically.</p></div></div>
+    </section>
     <section class="episodes wrap" id="episodes">
       <div class="section-head"><div><p class="eyebrow">THE ARCHIVE</p><h2>FRESH OFF<br><em>THE DECK.</em></h2></div><p class="section-note">No overthinking. Just hit play.<br>Browse the latest episodes below.</p></div>
       <div class="archive-tools">
@@ -48,15 +52,15 @@
     </section>
     <section class="about" id="about"><div class="wrap about-grid">
       <div class="about-art"><span class="about-big">TFP</span><span class="about-small">A PODCAST<br>FOR THE<br>IN-BETWEEN.</span><span class="about-doodle">↗</span></div>
-      <div class="about-copy"><p class="eyebrow">A LITTLE ABOUT THE SHOW</p><h2>NOT HERE TO<br><em>CHANGE YOUR LIFE.</em></h2><p>The Tre Flip Podcast is a weekly hangout hosted by Joxic the Kidd. Skate games, creative work, random rabbit holes, and honest thoughts — usually with a little room to wander.</p><p>Think of it like skating around with your headphones on: no strict destination, just seeing where the day takes you.</p><a class="button light" href="#listen">FIND YOUR PLATFORM ↘</a></div>
+      <div class="about-copy"><p class="eyebrow">A LITTLE ABOUT THE SHOW</p><h2>NOT HERE TO<br><em>CHANGE YOUR LIFE.</em></h2><p>The Tre Flip Podcast is a weekly solo hangout hosted by Joxic the Kidd. It moves between Skate and skate culture, creative work, games, and whatever rabbit hole is worth following that week.</p><p>Some episodes get into what is working (or not working) in the games. Others are a chance to slow down, think out loud, and talk through whatever is on the mind. No strict script, no forced hot takes — just a conversation with room to wander.</p><a class="button light" href="#listen">FIND YOUR PLATFORM ↘</a></div>
     </div></section>
-    <section class="listen wrap" id="listen"><p class="eyebrow">TUNE IN</p><h2>YOUR EARS.<br><em>YOUR CALL.</em></h2><div class="platforms">
-      <a href="#" data-link="spotify" class="platform"><span>01 / SPOTIFY</span><b>LISTEN ON SPOTIFY ↗</b></a>
-      <a href="#" data-link="apple" class="platform"><span>02 / APPLE PODCASTS</span><b>LISTEN ON APPLE ↗</b></a>
+    <section class="listen wrap" id="listen"><p class="eyebrow">DON'T MISS THE NEXT SESSION</p><h2>FOLLOW THE<br><em>ROLL.</em></h2><p class="listen-intro">Pick your platform, follow the show, and catch new episodes as they land. You can also copy the RSS feed address into your podcast app to add the show there.</p><div class="listen-actions"><a class="button dark" href="/api/feed">OPEN THE RSS FEED ↗</a><a class="text-link" href="#featured">PLAY THE LATEST EPISODE ↗</a></div><div class="platforms">
+      <a href="#" data-link="spotify" class="platform"><span>01 / SPOTIFY</span><b>SPOTIFY LINK COMING SOON</b></a>
+      <a href="#" data-link="apple" class="platform"><span>02 / APPLE PODCASTS</span><b>APPLE LINK COMING SOON</b></a>
       <a href="#" data-link="youtube" class="platform"><span>03 / YOUTUBE</span><b>WATCH ON YOUTUBE ↗</b></a>
       <a href="#" data-link="instagram" class="platform"><span>04 / INSTAGRAM</span><b>FOLLOW THE SHOW ↗</b></a>
       <a href="#" data-link="tiktok" class="platform"><span>05 / TIKTOK</span><b>FOLLOW THE CLIPS ↗</b></a>
-    </div><p class="small-note">Platform links can be added in <code>config.js</code>.</p></section>
+    </div></section>
     <section class="contact wrap" id="contact">
       <div><p class="eyebrow">KEEP IN TOUCH</p><h2>GOT SOMETHING<br><em>TO SAY?</em></h2><p>Questions, ideas, guest suggestions, or just want to say what's up? Send a message.</p></div>
       <div class="contact-actions">

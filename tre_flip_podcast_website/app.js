@@ -3,6 +3,7 @@
   const grid = document.getElementById("episode-grid");
   const status = document.getElementById("feed-status");
   const help = document.getElementById("feed-help");
+  const featured = document.getElementById("featured-episode");
   document.getElementById("year").textContent = new Date().getFullYear();
   const emailLink = document.getElementById("contact-email");
   if (emailLink && cfg.contactEmail) emailLink.href = "mailto:" + cfg.contactEmail;
@@ -26,6 +27,17 @@
   });
   const esc = s => String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const slugify = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,70);
+  function featuredCard(item) {
+    if (!featured) return;
+    const detailUrl = "/episode/" + encodeURIComponent(item.slug);
+    const image = item.image
+      ? `<img class="featured-image" src="${esc(item.image)}" alt="${esc(item.title)} artwork">`
+      : `<div class="featured-placeholder"><span>TF</span></div>`;
+    const player = item.audio
+      ? `<audio class="featured-player" controls preload="none" src="${esc(item.audio)}">Your browser does not support audio playback.</audio>`
+      : `<p class="featured-unavailable">Audio player unavailable for this episode.</p>`;
+    featured.innerHTML = `<a class="featured-image-wrap" href="${detailUrl}" aria-label="Open ${esc(item.title)} episode">${image}</a><div class="featured-content"><span class="featured-kicker">LATEST EPISODE${item.date ? " / " + esc(item.date) : ""}</span><h3><a href="${detailUrl}">${esc(item.title)}</a></h3><p>${esc(item.description || "A fresh episode of The Tre Flip Podcast. Press play and hang out.")}</p>${player}<a class="featured-detail-link" href="${detailUrl}">FULL EPISODE DETAILS ↗</a></div>`;
+  }
   function card(item) {
     const article = document.createElement("article");
     article.className = "episode";
@@ -64,11 +76,14 @@
       if (!response.ok) throw new Error("Feed request failed (" + response.status + ").");
       const items = parseFeed(await response.text());
       if (!items.length) throw new Error("No episodes were found in the feed.");
+      featuredCard(items[0]);
       items.forEach(item => grid.appendChild(card(item)));
       document.getElementById("latest-band-title").textContent = items[0].title.toUpperCase();
       status.textContent = `${items.length} RECENT EPISODES`;
+      if (searchInput && searchInput.value.trim()) searchInput.dispatchEvent(new Event("input"));
     } catch (err) {
       status.textContent = "COULDN'T LOAD THE EPISODES YET.";
+      if (featured) featured.innerHTML = `<div class="featured-placeholder"><span>TF</span></div><div class="featured-content"><span class="featured-kicker">LATEST EPISODE</span><h3>Episodes are temporarily unavailable.</h3><p>Try the archive again in a moment, or subscribe directly to the RSS feed.</p><a class="featured-detail-link" href="/api/feed">OPEN THE RSS FEED ↗</a></div>`;
       help.hidden = false;
       help.textContent = err.message + " Check the RSS URL in the Cloudflare environment variables.";
     }

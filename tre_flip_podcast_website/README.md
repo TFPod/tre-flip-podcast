@@ -35,3 +35,12 @@ The contact button uses `treflippodcast@gmail.com`.
 
 ## Deploy
 Upload the contents of this project folder into the existing `tre_flip_podcast_website` folder in GitHub, preserving the `functions` directory structure. Commit to `main`; Cloudflare Pages should deploy automatically.
+
+
+## Version 4 updates
+- Adds a dynamic featured episode that automatically displays the newest RSS item.
+- Expands the About section with a clearer description of the weekly solo show.
+- Adds a more prominent RSS feed action and clearer social follow links.
+- Leaves Spotify and Apple Podcasts visibly marked as coming soon until their actual show URLs are added.
+
+Keep the existing Cloudflare Pages environment variable `PODCAST_RSS_URL` unchanged. Keep both Pages Functions files in the `functions` folder.
