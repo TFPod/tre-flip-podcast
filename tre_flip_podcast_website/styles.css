@@ -80,50 +80,62 @@
   }
 }
 
-/* Version 7: full-height mobile artwork panel with a soft fade into the episode copy */
+/* Version 7.5: anchor the artwork to the card itself so it always fills top-to-bottom */
 @media(max-width:720px){
   .episode{
     display:grid;
-    grid-template-columns:minmax(132px,42%) minmax(0,1fr);
+    grid-template-columns:42% minmax(0,1fr);
     align-items:stretch;
-    min-height:210px;
     position:relative;
+    min-height:210px;
     overflow:hidden;
     background:#eee8da;
+    isolation:isolate;
   }
-  .episode-image-link,
-  .episode-placeholder{
+  .episode::before{
+    content:"";
     position:absolute;
-    inset:0 auto 0 0;
-    display:block;
+    z-index:0;
+    top:0;
+    bottom:0;
+    left:0;
     width:42%;
-    height:auto;
-    min-height:0;
-    aspect-ratio:auto;
-    margin:0;
-    padding:0;
     background-image:url('/assets/mobile-episode-artwork.png');
     background-size:cover;
     background-position:34% center;
     background-repeat:no-repeat;
-    overflow:visible;
   }
-  .episode-image-link img{display:none}
-  .episode-image-link::after,
-  .episode-placeholder::after{
+  .episode::after{
     content:"";
     position:absolute;
     z-index:1;
     top:0;
-    right:-58px;
     bottom:0;
-    width:60px;
+    left:calc(42% - 1px);
+    width:64px;
     pointer-events:none;
     background:linear-gradient(90deg,rgba(238,232,218,0),#eee8da 92%);
   }
+  .episode-image-link,
+  .episode-placeholder{
+    position:absolute;
+    z-index:2;
+    top:0;
+    bottom:0;
+    left:0;
+    display:block;
+    width:42%;
+    height:auto;
+    min-height:0;
+    margin:0;
+    padding:0;
+    background:transparent;
+    overflow:hidden;
+  }
+  .episode-image-link img{display:none}
   .episode-body{
     position:relative;
-    z-index:2;
+    z-index:3;
     grid-column:2;
     min-width:0;
     padding:14px 12px 14px 4px;
