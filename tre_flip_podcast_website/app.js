@@ -50,11 +50,17 @@
     if (!("mediaSession" in navigator) || !("MediaMetadata" in window)) return;
     const title = audio.dataset.episodeTitle || "The Tre Flip Podcast";
     const artwork = audio.dataset.episodeArtwork;
+    const artworkUrl = artwork ? new URL(artwork, document.baseURI).href : "";
     const metadata = {
       title,
       artist: "The Tre Flip Podcast",
       album: "The Tre Flip Podcast",
-      artwork: artwork ? [{ src: artwork, sizes: "512x512" }] : []
+      artwork: artworkUrl ? [
+        { src: artworkUrl, sizes: "96x96" },
+        { src: artworkUrl, sizes: "192x192" },
+        { src: artworkUrl, sizes: "512x512" },
+        { src: artworkUrl, sizes: "1024x1024" }
+      ] : []
     };
     navigator.mediaSession.metadata = new MediaMetadata(metadata);
     activeAudio = audio;
@@ -110,6 +116,9 @@
   function parseFeed(xml) {
     const doc = new DOMParser().parseFromString(xml, "text/xml");
     if (doc.querySelector("parsererror")) throw new Error("The feed could not be read.");
+    const channelImage = doc.getElementsByTagName("itunes:image")[0]?.getAttribute("href")
+      || doc.querySelector("channel image url")?.textContent?.trim()
+      || "";
     return [...doc.querySelectorAll("item")].slice(0, 30).map(item => {
       const enc = item.querySelector("enclosure");
       const itunes = item.getElementsByTagName("itunes:image")[0];
@@ -125,7 +134,7 @@
         description: (tmp.textContent || "").replace(/\s+/g," ").trim().slice(0,260),
         url: item.querySelector("link")?.textContent || "",
         audio: enc?.getAttribute("url") || "",
-        image: itunes?.getAttribute("href") || item.querySelector("image url")?.textContent?.trim() || feedArtwork
+        image: itunes?.getAttribute("href") || item.querySelector("image url")?.textContent?.trim() || channelImage
       };
     });
   }
