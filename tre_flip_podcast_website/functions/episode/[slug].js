@@ -92,7 +92,10 @@ export async function onRequest({ env, params }) {
     const audio = enclosureMatch
       ? ((enclosureMatch[1].match(/\burl\s*=\s*(['"])(.*?)\1/i) || [])[2] || "")
       : "";
-    const image = attrValue(itemXml, "itunes:image", "href");
+    const channelXml = (xml.match(/<channel\b[^>]*>([\s\S]*?)<\/channel\s*>/i) || [])[1] || "";
+    const image = attrValue(itemXml, "itunes:image", "href")
+      || attrValue(channelXml, "itunes:image", "href")
+      || tagValue(channelXml, "url");
     const date = selected.parsedDate && !Number.isNaN(selected.parsedDate.getTime())
       ? selected.parsedDate.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })
       : "";
@@ -110,6 +113,7 @@ export async function onRequest({ env, params }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="${safeDescription}">
+${safeImage ? `<meta property="og:image" content="${safeImage}">` : ""}
 <title>${safeTitle} — The Tre Flip Podcast</title>
 <link rel="stylesheet" href="/styles.css">
 </head>
@@ -122,7 +126,31 @@ export async function onRequest({ env, params }) {
 <p class="single-date">${safeDate}</p>
 ${safeImage ? `<img class="single-art" src="${safeImage}" alt="Episode artwork">` : ""}
 <p class="single-description">${safeDescription}</p>
-${safeAudio ? `<audio class="single-player" controls preload="metadata" src="${safeAudio}">Your browser does not support audio playback.</audio>` : "<p>Audio player unavailable for this episode.</p>"}
+${safeAudio ? `<audio class="single-player" controls preload="metadata" data-episode-title="${safeTitle}" data-episode-artwork="${safeImage}" src="${safeAudio}">Your browser does not support audio playback.</audio>` : "<p>Audio player unavailable for this episode.</p>"}
+<script>
+(() => {
+  const audio = document.querySelector("audio.single-player");
+  if (!audio || !("mediaSession" in navigator) || !("MediaMetadata" in window)) return;
+  let active = audio;
+  const publish = () => {
+    const artwork = audio.dataset.episodeArtwork;
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: audio.dataset.episodeTitle || document.title,
+      artist: "The Tre Flip Podcast",
+      album: "The Tre Flip Podcast",
+      artwork: artwork ? [{ src: new URL(artwork, location.href).href }] : []
+    });
+    try { navigator.mediaSession.playbackState = "playing"; } catch (_) {}
+  };
+  audio.addEventListener("play", publish);
+  audio.addEventListener("pause", () => { try { navigator.mediaSession.playbackState = "paused"; } catch (_) {} });
+  audio.addEventListener("ended", () => { try { navigator.mediaSession.playbackState = "none"; } catch (_) {} });
+  try {
+    navigator.mediaSession.setActionHandler("play", () => active.play());
+    navigator.mediaSession.setActionHandler("pause", () => active.pause());
+  } catch (_) {}
+})();
+</script>
 <a class="button dark" href="/#episodes">MORE EPISODES ↗</a>
 </main>
 <footer><div class="wrap footer-inner"><a class="wordmark" href="/"><span class="mark">TF</span><span>TRE FLIP<br><small>PODCAST</small></span></a><span>MADE IN THE SPIRIT OF A GOOD SESSION.</span><span>© ${year} TRE FLIP PODCAST</span></div></footer>

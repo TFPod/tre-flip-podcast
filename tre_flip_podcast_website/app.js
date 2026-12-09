@@ -125,7 +125,7 @@
         description: (tmp.textContent || "").replace(/\s+/g," ").trim().slice(0,260),
         url: item.querySelector("link")?.textContent || "",
         audio: enc?.getAttribute("url") || "",
-        image: itunes?.getAttribute("href") || item.querySelector("image url")?.textContent || ""
+        image: itunes?.getAttribute("href") || item.querySelector("image url")?.textContent?.trim() || feedArtwork
       };
     });
   }
