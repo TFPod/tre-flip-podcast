@@ -1,13 +1,16 @@
 /*
-  Add your Spotify for Creators RSS feed URL here when you have it.
-  In Spotify for Creators: Settings → Availability → RSS distribution.
+  Podcast RSS is configured securely in Cloudflare:
+  Settings → Variables and Secrets → PODCAST_RSS_URL
+  Add your public platform/social URLs below when ready.
 */
 window.TRE_FLIP_CONFIG = {
-  rssUrl: "https://anchor.fm/s/117500290/podcast/rss",
+  rssUrl: "configured-in-cloudflare",
   links: {
     spotify: "",
     apple: "",
-    youtube: ""
+    youtube: "",
+    instagram: "",
+    tiktok: ""
   },
   showName: "The Tre Flip Podcast",
   hostName: "Joxic the Kidd"

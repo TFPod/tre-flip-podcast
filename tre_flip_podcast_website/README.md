@@ -1,53 +1,32 @@
-# The Tre Flip Podcast — free website
+# The Tre Flip Podcast — Website v2
 
-A responsive skate-magazine-inspired podcast site. Designed to deploy on Cloudflare Pages' free tier.
+Responsive skate-magazine-inspired podcast site hosted on Cloudflare Pages.
 
-## What's included
-- Custom responsive homepage and show identity
-- Episode archive that reads your Spotify for Creators RSS feed
-- Latest episode headline and up to 12 recent episodes
-- Spotify / Apple Podcasts / YouTube link slots
-- RSS proxy as a Cloudflare Pages Function (avoids browser RSS/CORS restrictions)
-- No paid themes, plugins, or build step
+## Included
+- Responsive vintage skate editorial homepage
+- Spotify/Anchor RSS episode archive (up to 30 recent episodes)
+- Embedded audio player on episode cards
+- Individual episode URLs at `/episode/<slug>` with artwork, metadata, and full audio player
+- Dynamic episode pages served by Cloudflare Pages Functions
+- Platform/social link slots in `config.js`
+- RSS proxy at `/api/feed`
 
-## 1. Get your RSS feed from Spotify for Creators
-On desktop, sign in to Spotify for Creators and open your show:
-**Settings → Availability → RSS distribution** (wording may vary).
-Copy the RSS feed URL. Keep it private; it can expose your podcast distribution feed.
+## Deployment
+This repository uses Cloudflare Pages Functions. Keep the `functions` folder at the project root selected in Cloudflare Pages.
 
-## 2. Deploy free with Cloudflare Pages
-1. Create a free account at https://dash.cloudflare.com/
-2. Put this project in a GitHub repository (or upload it using Cloudflare Pages' supported Git integration).
-3. In Cloudflare, choose **Workers & Pages → Create → Pages → Connect to Git**.
-4. Framework preset: **None**. Build command: leave blank. Build output directory: `/` (the repository root).
-5. After deployment, open **Settings → Variables and Secrets** for the Pages project and add:
-   - Variable name: `PODCAST_RSS_URL`
-   - Value: your Spotify for Creators RSS URL
-6. Redeploy the project so the Pages Function receives the variable.
+Cloudflare Pages project settings:
+- Root directory: `tre_flip_podcast_website` if your repository keeps the project inside that folder
+- Framework: None
+- Build command: blank
+- Build output directory: `.`
 
-Cloudflare Pages Functions in `functions/api/feed.js` provide the same-origin `/api/feed` endpoint used by the site.
+Production environment variable:
+- `PODCAST_RSS_URL` = your Spotify for Creators RSS URL
 
-## 3. Add your platform links
-Edit `config.js` and add the public show URLs:
-```js
-links: {
-  spotify: "https://open.spotify.com/show/YOUR_SHOW_ID",
-  apple: "https://podcasts.apple.com/...",
-  youtube: "https://www.youtube.com/@YOUR_CHANNEL"
-}
-```
-The RSS feed URL is set as a Cloudflare environment variable, not in the public config file.
+After committing updates to GitHub, Cloudflare Pages automatically deploys the new version.
 
-## 4. Customize
-- Colors, layout, typography: `styles.css`
-- Page content: `index.html`
-- RSS rendering: `app.js`
-- Public show links and text: `config.js`
+## Add platform links
+Edit `config.js` and fill in the public URLs for Spotify, Apple Podcasts, YouTube, Instagram, and TikTok. The RSS URL is configured securely in Cloudflare, not in public JavaScript.
 
-## Cost
-Cloudflare Pages has a free tier. A custom domain is optional and usually costs money annually; use the free `pages.dev` address to keep ongoing hosting cost at $0. Third-party platform accounts and podcast hosting remain separate.
-
-## Notes
-- The first version deliberately does not invent episode titles or artwork. It displays real episodes after the RSS URL is configured.
-- The feed endpoint caches responses for 15 minutes.
-- Before sharing the site publicly, verify all platform links and the feed endpoint.
+## Costs
+Cloudflare Pages free tier can host this project at a `pages.dev` subdomain. A custom domain is optional and usually has a registration cost.
