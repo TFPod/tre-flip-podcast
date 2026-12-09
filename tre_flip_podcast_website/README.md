@@ -44,3 +44,9 @@ Upload the contents of this project folder into the existing `tre_flip_podcast_w
 - Leaves Spotify and Apple Podcasts visibly marked as coming soon until their actual show URLs are added.
 
 Keep the existing Cloudflare Pages environment variable `PODCAST_RSS_URL` unchanged. Keep both Pages Functions files in the `functions` folder.
+
+
+## Version 5
+- Added the official Spotify and Apple Podcasts show URLs to `config.js`.
+- Updated platform call-to-action labels for active listening destinations.
+- Preserved the existing RSS proxy and episode detail Pages Functions.

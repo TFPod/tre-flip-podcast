@@ -20,10 +20,28 @@
     if (noMatch) noMatch.hidden = visible !== 0 || !grid.children.length;
   });
 
+  const platformLabels = {
+    spotify: "LISTEN ON SPOTIFY ↗",
+    apple: "LISTEN ON APPLE PODCASTS ↗",
+    youtube: "WATCH ON YOUTUBE ↗",
+    instagram: "FOLLOW THE SHOW ↗",
+    tiktok: "FOLLOW THE CLIPS ↗"
+  };
   document.querySelectorAll("[data-link]").forEach(a => {
-    const url = cfg.links?.[a.dataset.link];
-    if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
-    else { a.href = "#"; a.addEventListener("click", e => { e.preventDefault(); }); a.classList.add("platform-disabled"); }
+    const platform = a.dataset.link;
+    const url = cfg.links?.[platform];
+    const label = a.querySelector("b");
+    if (url) {
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.classList.remove("platform-disabled");
+      if (label && platformLabels[platform]) label.textContent = platformLabels[platform];
+    } else {
+      a.href = "#";
+      a.addEventListener("click", e => { e.preventDefault(); });
+      a.classList.add("platform-disabled");
+    }
   });
   const esc = s => String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const slugify = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,70);
