@@ -4,6 +4,20 @@
   const status = document.getElementById("feed-status");
   const help = document.getElementById("feed-help");
   document.getElementById("year").textContent = new Date().getFullYear();
+  const emailLink = document.getElementById("contact-email");
+  if (emailLink && cfg.contactEmail) emailLink.href = "mailto:" + cfg.contactEmail;
+  const searchInput = document.getElementById("episode-search");
+  const noMatch = document.getElementById("no-episodes-match");
+  if (searchInput) searchInput.addEventListener("input", () => {
+    const term = searchInput.value.trim().toLowerCase();
+    let visible = 0;
+    grid.querySelectorAll(".episode").forEach(card => {
+      const match = card.textContent.toLowerCase().includes(term);
+      card.hidden = !match;
+      if (match) visible++;
+    });
+    if (noMatch) noMatch.hidden = visible !== 0 || !grid.children.length;
+  });
 
   document.querySelectorAll("[data-link]").forEach(a => {
     const url = cfg.links?.[a.dataset.link];

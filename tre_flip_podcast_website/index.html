@@ -37,8 +37,13 @@
     <section class="latest-band"><div class="wrap band-inner"><span class="band-label">NOW PLAYING</span><span id="latest-band-title">THE TRE FLIP PODCAST</span><a href="#episodes">GO TO EPISODES ↗</a></div></section>
     <section class="episodes wrap" id="episodes">
       <div class="section-head"><div><p class="eyebrow">THE ARCHIVE</p><h2>FRESH OFF<br><em>THE DECK.</em></h2></div><p class="section-note">No overthinking. Just hit play.<br>Browse the latest episodes below.</p></div>
+      <div class="archive-tools">
+        <label class="search-label" for="episode-search">SEARCH THE ARCHIVE</label>
+        <input id="episode-search" type="search" placeholder="Search episode titles or descriptions…" autocomplete="off">
+      </div>
       <div id="feed-status" class="feed-status">Loading episodes…</div>
       <div id="episode-grid" class="episode-grid"></div>
+      <p id="no-episodes-match" class="no-match" hidden>No episodes match that search. Try another title or keyword.</p>
       <div class="feed-help" id="feed-help" hidden>Episodes will appear here once the podcast RSS feed is connected. Add your feed URL in <code>config.js</code> after grabbing it from Spotify for Creators.</div>
     </section>
     <section class="about" id="about"><div class="wrap about-grid">
@@ -52,6 +57,14 @@
       <a href="#" data-link="instagram" class="platform"><span>04 / INSTAGRAM</span><b>FOLLOW THE SHOW ↗</b></a>
       <a href="#" data-link="tiktok" class="platform"><span>05 / TIKTOK</span><b>FOLLOW THE CLIPS ↗</b></a>
     </div><p class="small-note">Platform links can be added in <code>config.js</code>.</p></section>
+    <section class="contact wrap" id="contact">
+      <div><p class="eyebrow">KEEP IN TOUCH</p><h2>GOT SOMETHING<br><em>TO SAY?</em></h2><p>Questions, ideas, guest suggestions, or just want to say what's up? Send a message.</p></div>
+      <div class="contact-actions">
+        <a class="button dark" id="contact-email" href="mailto:treflippodcast@gmail.com">EMAIL THE PODCAST ↗</a>
+        <p>Follow along for clips, updates, and new episode drops.</p>
+        <div class="social-inline"><a href="https://www.instagram.com/thetreflippodcast/" target="_blank" rel="noopener">INSTAGRAM ↗</a><a href="https://www.tiktok.com/@thetreflip.podcast" target="_blank" rel="noopener">TIKTOK ↗</a><a href="https://www.youtube.com/@TreFlipPodcast" target="_blank" rel="noopener">YOUTUBE ↗</a></div>
+      </div>
+    </section>
   </main>
   <footer><div class="wrap footer-inner"><a class="wordmark" href="#"><span class="mark">TF</span><span>TRE FLIP<br><small>PODCAST</small></span></a><span>MADE IN THE SPIRIT OF A GOOD SESSION.</span><span>© <span id="year"></span> TRE FLIP PODCAST</span></div></footer>
   <script src="/config.js"></script><script src="/app.js"></script>

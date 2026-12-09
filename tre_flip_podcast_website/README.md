@@ -1,32 +1,37 @@
-# The Tre Flip Podcast — Website v2
+# The Tre Flip Podcast — Website v3
 
-Responsive skate-magazine-inspired podcast site hosted on Cloudflare Pages.
+A responsive vintage skate-magazine-inspired podcast website for The Tre Flip Podcast.
 
-## Included
-- Responsive vintage skate editorial homepage
+## Features
+- Homepage and show/about section
 - Spotify/Anchor RSS episode archive (up to 30 recent episodes)
-- Embedded audio player on episode cards
-- Individual episode URLs at `/episode/<slug>` (Cloudflare Pages Function) with artwork, metadata, and full audio player
-- Dynamic episode pages served by Cloudflare Pages Functions
-- Platform/social link slots in `config.js`
-- RSS proxy at `/api/feed`
+- Embedded audio players on episode cards
+- Individual episode pages with artwork, metadata and audio
+- Search/filter across loaded episode titles and descriptions
+- Instagram, TikTok and YouTube links
+- Contact email link
+- Cloudflare Pages Functions RSS proxy and episode routes
 
-## Deployment
-This repository uses Cloudflare Pages Functions. Keep the `functions` folder at the project root selected in Cloudflare Pages.
-
-Cloudflare Pages project settings:
-- Root directory: `tre_flip_podcast_website` if your repository keeps the project inside that folder
-- Framework: None
-- Build command: blank
-- Build output directory: `.`
-
-Production environment variable:
+## Cloudflare configuration
+Keep the existing production environment variable:
 - `PODCAST_RSS_URL` = your Spotify for Creators RSS URL
 
-After committing updates to GitHub, Cloudflare Pages automatically deploys the new version.
+Pages settings:
+- Framework preset: None
+- Build command: blank
+- Build output directory: `.`
+- Root directory: `tre_flip_podcast_website` (if repository files remain inside this folder)
 
-## Add platform links
-Edit `config.js` and fill in the public URLs for Spotify, Apple Podcasts, YouTube, Instagram, and TikTok. The RSS URL is configured securely in Cloudflare, not in public JavaScript.
+## Social links
+Configured in `config.js`:
+- Instagram: https://www.instagram.com/thetreflippodcast/
+- TikTok: https://www.tiktok.com/@thetreflip.podcast
+- YouTube: https://www.youtube.com/@TreFlipPodcast
 
-## Costs
-Cloudflare Pages free tier can host this project at a `pages.dev` subdomain. A custom domain is optional and usually has a registration cost.
+Spotify and Apple Podcasts links can be added later in `config.js` when their public show URLs are available.
+
+## Contact
+The contact button uses `treflippodcast@gmail.com`.
+
+## Deploy
+Upload the contents of this project folder into the existing `tre_flip_podcast_website` folder in GitHub, preserving the `functions` directory structure. Commit to `main`; Cloudflare Pages should deploy automatically.
