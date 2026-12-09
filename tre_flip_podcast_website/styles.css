@@ -79,3 +79,55 @@
     overflow:hidden;
   }
 }
+
+/* Version 7: full-height mobile artwork panel with a soft fade into the episode copy */
+@media(max-width:720px){
+  .episode{
+    display:grid;
+    grid-template-columns:minmax(132px,42%) minmax(0,1fr);
+    align-items:stretch;
+    min-height:210px;
+    overflow:hidden;
+    background:#eee8da;
+  }
+  .episode-image-link,
+  .episode-placeholder{
+    position:relative;
+    display:block;
+    width:100%;
+    height:100%;
+    min-height:210px;
+    aspect-ratio:auto;
+    background-image:url('/assets/mobile-episode-artwork.png');
+    background-size:cover;
+    background-position:34% center;
+    background-repeat:no-repeat;
+    overflow:visible;
+  }
+  .episode-image-link img{display:none}
+  .episode-image-link::after,
+  .episode-placeholder::after{
+    content:"";
+    position:absolute;
+    z-index:1;
+    top:0;
+    right:-58px;
+    bottom:0;
+    width:60px;
+    pointer-events:none;
+    background:linear-gradient(90deg,rgba(238,232,218,0),#eee8da 92%);
+  }
+  .episode-body{
+    position:relative;
+    z-index:2;
+    min-width:0;
+    padding:14px 12px 14px 4px;
+    background:transparent;
+  }
+  .episode p{
+    display:-webkit-box;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:4;
+    overflow:hidden;
+  }
+}
