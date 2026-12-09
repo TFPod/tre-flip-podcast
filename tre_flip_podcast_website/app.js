@@ -43,6 +43,48 @@
       a.classList.add("platform-disabled");
     }
   });
+  // Publish the currently playing episode to the browser's media session.
+  // iOS Safari can use this metadata for the Lock Screen / Control Center artwork.
+  let activeAudio = null;
+  function updateMediaSession(audio) {
+    if (!("mediaSession" in navigator) || !("MediaMetadata" in window)) return;
+    const title = audio.dataset.episodeTitle || "The Tre Flip Podcast";
+    const artwork = audio.dataset.episodeArtwork;
+    const metadata = {
+      title,
+      artist: "The Tre Flip Podcast",
+      album: "The Tre Flip Podcast",
+      artwork: artwork ? [{ src: artwork, sizes: "512x512" }] : []
+    };
+    navigator.mediaSession.metadata = new MediaMetadata(metadata);
+    activeAudio = audio;
+    try { navigator.mediaSession.playbackState = "playing"; } catch (_) {}
+  }
+  document.addEventListener("play", event => {
+    const audio = event.target;
+    if (!(audio instanceof HTMLAudioElement)) return;
+    document.querySelectorAll("audio").forEach(other => {
+      if (other !== audio && !other.paused) other.pause();
+    });
+    updateMediaSession(audio);
+  }, true);
+  document.addEventListener("pause", event => {
+    if (event.target !== activeAudio || !("mediaSession" in navigator)) return;
+    try { navigator.mediaSession.playbackState = "paused"; } catch (_) {}
+  }, true);
+  document.addEventListener("ended", event => {
+    if (event.target !== activeAudio || !("mediaSession" in navigator)) return;
+    try { navigator.mediaSession.playbackState = "none"; } catch (_) {}
+  }, true);
+  if ("mediaSession" in navigator) {
+    try {
+      navigator.mediaSession.setActionHandler("play", () => activeAudio?.play());
+      navigator.mediaSession.setActionHandler("pause", () => activeAudio?.pause());
+      navigator.mediaSession.setActionHandler("seekbackward", details => { if (activeAudio) activeAudio.currentTime = Math.max(0, activeAudio.currentTime - (details.seekOffset || 10)); });
+      navigator.mediaSession.setActionHandler("seekforward", details => { if (activeAudio) activeAudio.currentTime = Math.min(activeAudio.duration || Infinity, activeAudio.currentTime + (details.seekOffset || 10)); });
+    } catch (_) {}
+  }
+
   const esc = s => String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const slugify = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,70);
   function featuredCard(item) {
@@ -52,7 +94,7 @@
       ? `<img class="featured-image" src="${esc(item.image)}" alt="${esc(item.title)} artwork">`
       : `<div class="featured-placeholder"><span>TF</span></div>`;
     const player = item.audio
-      ? `<audio class="featured-player" controls preload="none" src="${esc(item.audio)}">Your browser does not support audio playback.</audio>`
+      ? `<audio class="featured-player" controls preload="none" data-episode-title="${esc(item.title)}" data-episode-artwork="${esc(item.image)}" src="${esc(item.audio)}">Your browser does not support audio playback.</audio>`
       : `<p class="featured-unavailable">Audio player unavailable for this episode.</p>`;
     featured.innerHTML = `<a class="featured-image-wrap" href="${detailUrl}" aria-label="Open ${esc(item.title)} episode">${image}</a><div class="featured-content"><span class="featured-kicker">LATEST EPISODE${item.date ? " / " + esc(item.date) : ""}</span><h3><a href="${detailUrl}">${esc(item.title)}</a></h3><p>${esc(item.description || "A fresh episode of The Tre Flip Podcast. Press play and hang out.")}</p>${player}<a class="featured-detail-link" href="${detailUrl}">FULL EPISODE DETAILS ↗</a></div>`;
   }
@@ -61,7 +103,7 @@
     article.className = "episode";
     const detailUrl = "/episode/" + encodeURIComponent(item.slug);
     const img = item.image ? `<a class="episode-image-link" href="${detailUrl}"><img src="${esc(item.image)}" alt="${esc(item.title)} artwork"></a>` : `<div class="episode-placeholder"></div>`;
-    const player = item.audio ? `<audio class="episode-player" controls preload="none" src="${esc(item.audio)}">Your browser does not support audio playback.</audio>` : "";
+    const player = item.audio ? `<audio class="episode-player" controls preload="none" data-episode-title="${esc(item.title)}" data-episode-artwork="${esc(item.image)}" src="${esc(item.audio)}">Your browser does not support audio playback.</audio>` : "";
     article.innerHTML = `${img}<div class="episode-body"><span class="episode-date">${esc(item.date)}</span><h3><a href="${detailUrl}">${esc(item.title)}</a></h3><p>${esc(item.description)}</p>${player}<a class="episode-detail-link" href="${detailUrl}">EPISODE DETAILS ↗</a></div>`;
     return article;
   }
