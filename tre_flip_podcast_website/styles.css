@@ -148,3 +148,19 @@
     overflow:hidden;
   }
 }
+
+
+/* Community Roundtable Volume 01 homepage announcement */
+.roundtable-announcement{background:#20231f;color:var(--paper);padding:76px 0;border-top:1px solid #1d211d55;border-bottom:1px solid #1d211d55}
+.roundtable-grid{display:grid;grid-template-columns:minmax(260px,.88fr) 1.12fr;gap:58px;align-items:center}
+.roundtable-cover{display:block;max-width:470px;margin:auto;border:1px solid #e9e2d255;box-shadow:12px 12px 0 #d6ae60;transform:rotate(-1deg);overflow:hidden}
+.roundtable-cover img{display:block;width:100%;height:auto}
+.roundtable-copy .eyebrow{color:#d6ae60}
+.roundtable-presented{font:500 10px "DM Mono";letter-spacing:2px;color:#c8c2b3;margin:25px 0 12px}
+.roundtable-copy h2{font:900 clamp(48px,6.2vw,78px)/.88 "Barlow Condensed",sans-serif;letter-spacing:-1.5px;margin:0 0 20px;color:var(--paper)}
+.roundtable-copy h2 em{color:#e4b84e;font-style:normal}
+.roundtable-deck{font:800 19px "Barlow Condensed";letter-spacing:.4px;color:#e4b84e;margin:0 0 14px}
+.roundtable-description{max-width:540px;font-size:14px;line-height:1.8;color:#d0cec4;margin:0 0 25px}
+.roundtable-meta{display:flex;gap:18px;flex-wrap:wrap;padding:15px 0;border-top:1px solid #e9e2d244;border-bottom:1px solid #e9e2d244;font:10px "DM Mono";letter-spacing:1px;color:#d6ae60}
+.roundtable-status{display:inline-block;margin-top:22px;padding:12px 15px;background:#d6ae60;color:#20231f;font:700 10px "DM Mono";letter-spacing:1px}
+@media(max-width:720px){.roundtable-announcement{padding:58px 0}.roundtable-grid{grid-template-columns:1fr;gap:38px}.roundtable-cover{width:min(100%,390px)}.roundtable-copy h2{font-size:clamp(48px,13vw,68px)}.roundtable-presented{margin-top:8px}.roundtable-meta{font-size:9px;gap:12px}}
