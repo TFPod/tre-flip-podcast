@@ -159,3 +159,37 @@
   }
   load();
 })();
+
+// Reveal the S.C.R.T. announcement at 11:00 PM Central on Dec. 27, 2026.
+(function scheduledRoundtableReveal(){
+  const target = new Date("2026-12-27T23:00:00-06:00").getTime();
+  const countdown = document.getElementById("roundtable-countdown");
+  const details = document.getElementById("roundtable-details");
+  const ticker = document.getElementById("ticker-content");
+  if (!countdown || !details) return;
+  const parts = {
+    days: document.getElementById("countdown-days"),
+    hours: document.getElementById("countdown-hours"),
+    minutes: document.getElementById("countdown-minutes"),
+    seconds: document.getElementById("countdown-seconds")
+  };
+  const pad = n => String(n).padStart(2,"0");
+  function reveal(){
+    countdown.hidden = true;
+    details.hidden = false;
+    if (ticker) ticker.textContent = "NOW ANNOUNCING: SKATE. COMMUNITY ROUNDTABLE — VOLUME NO. 01 • FEATURING V (WINNER OF ’26 UGC DECK CONTEST) & DOLAN • PREMIERES DECEMBER 28, 2026 •";
+  }
+  function tick(){
+    const remaining = target - Date.now();
+    if (remaining <= 0){ reveal(); return false; }
+    const total = Math.floor(remaining / 1000);
+    parts.days.textContent = pad(Math.floor(total / 86400));
+    parts.hours.textContent = pad(Math.floor((total % 86400) / 3600));
+    parts.minutes.textContent = pad(Math.floor((total % 3600) / 60));
+    parts.seconds.textContent = pad(total % 60);
+    return true;
+  }
+  if (tick()) {
+    const timer = setInterval(() => { if (!tick()) clearInterval(timer); }, 1000);
+  }
+})();

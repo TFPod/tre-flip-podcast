@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <div class="ticker"><span>NOW ANNOUNCING: SKATE. COMMUNITY ROUNDTABLE — VOLUME NO. 01 • FEATURING V (WINNER OF ’26 UGC DECK CONTEST) & DOLAN • PREMIERES DECEMBER 28, 2026 • NOW ANNOUNCING: SKATE. COMMUNITY ROUNDTABLE — VOLUME NO. 01 • FEATURING V (WINNER OF ’26 UGC DECK CONTEST) & DOLAN • PREMIERES DECEMBER 28, 2026 •</span></div>
+  <div class="ticker"><span id="ticker-content">COMING SOON: A COMMUNITY CONVERSATION • SKATE. COMMUNITY ROUNDTABLE / VOLUME NO. 01 • DECEMBER 27, 2026 •</span></div>
   <header class="site-header wrap">
     <a class="wordmark" href="#" aria-label="Tre Flip Podcast home"><span class="mark">TF</span><span>TRE FLIP<br><small>PODCAST</small></span></a>
     <nav><a href="#episodes">EPISODES</a><a href="#about">ABOUT</a><a href="#listen">LISTEN</a></nav>
@@ -32,7 +32,19 @@
       <div class="hero-foot"><span>COLBY, KANSAS / EVERYWHERE</span><span>SCROLL TO EXPLORE ↓</span></div>
     </section>
     <section class="roundtable-announcement" id="roundtable" aria-labelledby="roundtable-title">
-      <div class="wrap roundtable-grid">
+      <div class="wrap roundtable-countdown" id="roundtable-countdown" aria-live="polite">
+        <p class="eyebrow">A COMMUNITY CONVERSATION IS ON THE WAY</p>
+        <h2>THE FLOOR<br><em>IS YOURS.</em></h2>
+        <p class="countdown-intro">The first Skate. Community Roundtable announcement is almost here.</p>
+        <div class="countdown-clock" role="timer" aria-label="Countdown to announcement">
+          <div><strong id="countdown-days">00</strong><span>DAYS</span></div>
+          <div><strong id="countdown-hours">00</strong><span>HOURS</span></div>
+          <div><strong id="countdown-minutes">00</strong><span>MINUTES</span></div>
+          <div><strong id="countdown-seconds">00</strong><span>SECONDS</span></div>
+        </div>
+        <p class="countdown-release">DECEMBER 27 / 11:00 PM CENTRAL</p>
+      </div>
+      <div class="wrap roundtable-grid" id="roundtable-details" hidden>
         <a class="roundtable-cover" href="/assets/community-roundtable-volume-01.png" target="_blank" rel="noopener" aria-label="Open Community Roundtable Volume 01 artwork">
           <img src="/assets/community-roundtable-volume-01.png" alt="Community Roundtable — Volume No. 01 artwork">
         </a>

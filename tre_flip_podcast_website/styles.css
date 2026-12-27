@@ -164,3 +164,16 @@
 .roundtable-meta{display:flex;gap:18px;flex-wrap:wrap;padding:15px 0;border-top:1px solid #e9e2d244;border-bottom:1px solid #e9e2d244;font:10px "DM Mono";letter-spacing:1px;color:#d6ae60}
 .roundtable-status{display:inline-block;margin-top:22px;padding:12px 15px;background:#d6ae60;color:#20231f;font:700 10px "DM Mono";letter-spacing:1px}
 @media(max-width:720px){.roundtable-announcement{padding:58px 0}.roundtable-grid{grid-template-columns:1fr;gap:38px}.roundtable-cover{width:min(100%,390px)}.roundtable-copy h2{font-size:clamp(48px,13vw,68px)}.roundtable-presented{margin-top:8px}.roundtable-meta{font-size:9px;gap:12px}}
+
+/* Scheduled S.C.R.T. announcement countdown */
+.roundtable-countdown{max-width:900px;text-align:center;padding:28px 0 18px}
+.roundtable-countdown .eyebrow{color:#d6ae60}
+.roundtable-countdown h2{font:900 clamp(58px,9vw,104px)/.82 "Barlow Condensed",sans-serif;letter-spacing:-2px;margin:24px 0;color:var(--paper)}
+.roundtable-countdown h2 em{color:#e4b84e;font-style:normal}
+.countdown-intro{max-width:520px;margin:22px auto;color:#d0cec4;font-size:15px;line-height:1.7}
+.countdown-clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:650px;margin:34px auto 22px}
+.countdown-clock div{border:1px solid #e9e2d255;background:#292d27;padding:20px 10px;display:flex;flex-direction:column;gap:9px}
+.countdown-clock strong{font:900 clamp(34px,6vw,58px)/1 "Barlow Condensed";color:#e4b84e;font-variant-numeric:tabular-nums}
+.countdown-clock span{font:10px "DM Mono";letter-spacing:1.5px;color:#d0cec4}
+.countdown-release{font:11px "DM Mono";letter-spacing:1.5px;color:#d6ae60;margin-top:24px}
+@media(max-width:520px){.countdown-clock{gap:7px}.countdown-clock div{padding:15px 4px}.countdown-clock span{font-size:8px;letter-spacing:.8px}.countdown-release{font-size:9px}}
