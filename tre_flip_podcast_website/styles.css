@@ -177,3 +177,23 @@
 .countdown-clock span{font:10px "DM Mono";letter-spacing:1.5px;color:#d0cec4}
 .countdown-release{font:11px "DM Mono";letter-spacing:1.5px;color:#d6ae60;margin-top:24px}
 @media(max-width:520px){.countdown-clock{gap:7px}.countdown-clock div{padding:15px 4px}.countdown-clock span{font-size:8px;letter-spacing:.8px}.countdown-release{font-size:9px}}
+
+/* S.C.R.T. issue feature and participation */
+.roundtable-grid[hidden],.roundtable-countdown[hidden]{display:none!important}
+.issue-guests{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 24px}
+.issue-guest{padding:15px;border:1px solid #e9e2d244;background:#ffffff08}
+.guest-index{font:9px "DM Mono";letter-spacing:1.5px;color:#d6ae60}
+.issue-guest h3{font:900 27px/1 "Barlow Condensed";margin:10px 0 6px;color:var(--paper)}
+.issue-guest h3 small{display:block;font:10px "DM Mono";font-weight:400;letter-spacing:.5px;color:#c8c2b3;margin-top:6px}
+.issue-guest p{font-size:11px;line-height:1.5;color:#d0cec4;margin:0}
+.issue-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:22px}
+.button.gold{background:#d6ae60;color:#20231f}
+.issue-text-link{font:500 10px "DM Mono";color:var(--paper);text-decoration:underline;text-underline-offset:4px}
+.scrt-participate{background:#d6ae60;color:#20231f;padding:66px 0}
+.participate-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.participate-grid .eyebrow{color:#49543d}
+.participate-grid h2{font:900 clamp(48px,6vw,72px)/.86 "Barlow Condensed";letter-spacing:-1.5px;margin:18px 0 0}
+.participate-grid h2 em{font-style:normal;color:var(--red)}
+.participate-copy p{font-size:14px;line-height:1.8;max-width:520px;margin:0 0 20px}
+.participate-note{display:block;margin-top:16px;font:9px "DM Mono";letter-spacing:.6px;color:#4d4a3e}
+@media(max-width:720px){.issue-guests{grid-template-columns:1fr 1fr;gap:8px}.issue-guest{padding:11px}.issue-guest h3{font-size:23px}.issue-guest p{font-size:10px}.issue-actions{gap:14px}.participate-grid{grid-template-columns:1fr;gap:25px}.scrt-participate{padding:52px 0}.participate-grid h2{font-size:58px}}

@@ -177,7 +177,7 @@
   function reveal(){
     countdown.hidden = true;
     details.hidden = false;
-    if (ticker) ticker.textContent = "NOW ANNOUNCING: SKATE. COMMUNITY ROUNDTABLE — VOLUME NO. 01 • FEATURING V (WINNER OF ’26 UGC DECK CONTEST) & DOLAN • PREMIERES DECEMBER 28, 2026 •";
+    if (ticker) ticker.textContent = "NOW ANNOUNCING: SKATE. COMMUNITY ROUNDTABLE — VOLUME NO. 01 • FEATURING V (WINNER OF ’26 UGC DECK CONTEST) & DOLAN • RELEASED DECEMBER 27, 2026 AT 11 PM CENTRAL •";
   }
   function tick(){
     const remaining = target - Date.now();
