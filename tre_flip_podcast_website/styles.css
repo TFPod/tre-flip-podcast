@@ -197,3 +197,49 @@
 .participate-copy p{font-size:14px;line-height:1.8;max-width:520px;margin:0 0 20px}
 .participate-note{display:block;margin-top:16px;font:9px "DM Mono";letter-spacing:.6px;color:#4d4a3e}
 @media(max-width:720px){.issue-guests{grid-template-columns:1fr 1fr;gap:8px}.issue-guest{padding:11px}.issue-guest h3{font-size:23px}.issue-guest p{font-size:10px}.issue-actions{gap:14px}.participate-grid{grid-template-columns:1fr;gap:25px}.scrt-participate{padding:52px 0}.participate-grid h2{font-size:58px}}
+
+/* THE SPOT CHECK — S.C.R.T. editorial section */
+.site-header nav a.active{color:var(--red);text-decoration:underline;text-underline-offset:7px}
+.spot-masthead{position:relative;overflow:hidden;background:#20231f;color:var(--paper);padding:54px 0 76px}
+.spot-masthead:after{content:"";position:absolute;right:-70px;top:35px;width:310px;height:310px;border:2px solid #e9e2d21c;border-radius:50%;box-shadow:0 0 0 22px #e9e2d20a,0 0 0 48px #e9e2d208;pointer-events:none}
+.spot-topline{display:flex;justify-content:space-between;border-bottom:1px solid #e9e2d244;padding-bottom:14px;margin-bottom:45px;font:10px "DM Mono";letter-spacing:1.5px;color:#d6ae60}
+.spot-masthead .eyebrow{color:#d6ae60}
+.spot-masthead h1{font-size:clamp(100px,18vw,220px);line-height:.72;letter-spacing:-5px;margin:35px 0 28px;position:relative;z-index:1}
+.spot-masthead h1 em{color:#d34a32}
+.spot-deck-row{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:end;max-width:850px}
+.spot-deck{font:800 clamp(22px,3vw,34px)/1.05 "Barlow Condensed";color:#e4b84e;margin:0}
+.spot-intro{font-size:14px;line-height:1.8;color:#d0cec4;margin:0;max-width:440px}
+.spot-stamp{position:absolute;right:8%;bottom:70px;border:1px solid #d6ae60;color:#d6ae60;padding:12px 17px;font:10px/1.6 "DM Mono";letter-spacing:1px;transform:rotate(7deg);text-align:center}
+.spot-stamp b{font-size:13px}
+.spot-latest{padding:88px 0 96px}
+.spot-section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:35px}
+.spot-section-head h2,.spot-format h2,.spot-standard h2{font-size:clamp(58px,8vw,90px);margin:15px 0 0}
+.spot-issue-label{font:10px "DM Mono";letter-spacing:1px;color:var(--green);padding-bottom:8px}
+.spot-coming{display:grid;grid-template-columns:.85fr 1.15fr;border:1px solid #1d211d55;background:#eee8da;min-height:350px}
+.spot-coming-art{position:relative;display:grid;place-items:center;min-height:350px;overflow:hidden;background:repeating-linear-gradient(135deg,#292c27,#292c27 13px,#32362f 13px,#32362f 26px);color:#e9e2d2}
+.spot-coming-art:before{content:"";position:absolute;width:250px;height:250px;border:2px solid #d34a32;border-radius:50%;transform:rotate(-20deg)}
+.spot-coming-art span{font:900 120px/.72 "Barlow Condensed";letter-spacing:-8px;transform:rotate(-9deg);z-index:1}
+.spot-coming-art i{position:absolute;right:22px;bottom:22px;font:10px/1.5 "DM Mono";color:#e4b84e}
+.spot-coming-copy{padding:38px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.spot-kicker{font:10px "DM Mono";letter-spacing:1.5px;color:var(--green)}
+.spot-coming-copy h3{font:900 clamp(38px,5vw,58px)/.9 "Barlow Condensed";margin:20px 0}
+.spot-coming-copy p{font-size:14px;line-height:1.8;color:#55574f;max-width:540px}
+.spot-coming-copy .spot-small{font-size:11px;color:var(--muted);margin:0 0 20px}
+.spot-format{background:#d34a32;color:var(--paper);padding:85px 0 95px}
+.spot-format .eyebrow{color:#f0c77a}
+.spot-format h2 em{color:#f0c77a}
+.spot-format-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:45px;border-top:1px solid #f3eadd66}
+.spot-format-grid article{padding:22px 18px 0 0;margin-right:18px;border-right:1px solid #f3eadd55}
+.spot-format-grid article:last-child{border:0}
+.spot-format-grid span{font:9px "DM Mono";letter-spacing:1px;color:#f0c77a}
+.spot-format-grid h3{font:900 25px "Barlow Condensed";margin:17px 0 9px}
+.spot-format-grid p{font-size:12px;line-height:1.7;color:#f5e8df}
+.spot-standard{padding:85px 0}
+.spot-standard-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:start}
+.spot-standard-grid>div:last-child{font-size:14px;line-height:1.8;color:#55574f}
+.spot-standard ul{padding-left:19px}
+.spot-standard li{padding:5px 0}
+.spot-standard .spot-small{font:10px/1.7 "DM Mono";color:var(--muted);border-top:1px solid #1d211d44;padding-top:16px;margin-top:25px}
+@media(max-width:720px){
+ .spot-masthead{padding:35px 0 55px}.spot-topline{font-size:8px;gap:15px}.spot-masthead h1{font-size:clamp(90px,24vw,145px);letter-spacing:-3px}.spot-deck-row{grid-template-columns:1fr;gap:18px}.spot-stamp{position:relative;right:auto;bottom:auto;display:inline-block;margin:28px 0 0 8px}.spot-latest{padding:65px 0}.spot-section-head{display:block}.spot-issue-label{display:inline-block;margin-top:18px}.spot-coming{grid-template-columns:1fr}.spot-coming-art{min-height:230px}.spot-coming-art span{font-size:100px}.spot-coming-copy{padding:25px}.spot-format{padding:65px 0}.spot-format-grid{grid-template-columns:1fr 1fr;row-gap:25px}.spot-format-grid article:nth-child(2){border-right:0}.spot-standard{padding:65px 0}.spot-standard-grid{grid-template-columns:1fr;gap:22px}
+}

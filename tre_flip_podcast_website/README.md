@@ -12,5 +12,6 @@ Deploy by replacing the contents of the existing `tre_flip_podcast_website` proj
 
 Version 7.1 adds Media Session metadata to episode audio players. When a listener presses play in a supported browser (including current iOS Safari versions), the browser receives the episode title and RSS artwork for Lock Screen / Control Center display, plus play/pause/seek media controls where supported.
 
+## THE SPOT CHECK section
 
-S.C.R.T. Issue No. 01 release links: after the scheduled countdown expires, the release panel displays Watch on YouTube, Listen on Spotify, and Listen on Apple Podcasts together. The YouTube link points directly to the Issue No. 01 video.
+Version update adds a dedicated editorial landing page at `/spot-check/` and a `SPOT CHECK` navigation tab on the homepage. The page is a ready-to-publish weekly briefing shell; it intentionally contains no fabricated news stories. Replace the “First edition in production” feature block with each researched weekly issue and keep source links and verification labels with the published article.
