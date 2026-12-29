@@ -243,3 +243,18 @@
 @media(max-width:720px){
  .spot-masthead{padding:35px 0 55px}.spot-topline{font-size:8px;gap:15px}.spot-masthead h1{font-size:clamp(90px,24vw,145px);letter-spacing:-3px}.spot-deck-row{grid-template-columns:1fr;gap:18px}.spot-stamp{position:relative;right:auto;bottom:auto;display:inline-block;margin:28px 0 0 8px}.spot-latest{padding:65px 0}.spot-section-head{display:block}.spot-issue-label{display:inline-block;margin-top:18px}.spot-coming{grid-template-columns:1fr}.spot-coming-art{min-height:230px}.spot-coming-art span{font-size:100px}.spot-coming-copy{padding:25px}.spot-format{padding:65px 0}.spot-format-grid{grid-template-columns:1fr 1fr;row-gap:25px}.spot-format-grid article:nth-child(2){border-right:0}.spot-standard{padding:65px 0}.spot-standard-grid{grid-template-columns:1fr;gap:22px}
 }
+
+/* THE SPOT CHECK — Issue 001 article layout */
+.spot-article{max-width:790px;margin:65px auto 15px;font-size:16px;line-height:1.9;color:#3e413b}
+.spot-article p{margin:0 0 22px}
+.spot-article-lede{font:500 clamp(21px,2.6vw,29px)/1.5 "DM Sans";color:#20231f;border-left:4px solid #d34a32;padding:5px 0 5px 24px;margin-bottom:34px!important}
+.spot-article h3{font:900 34px/.95 "Barlow Condensed";letter-spacing:.3px;color:#20231f;margin:48px 0 17px}
+.spot-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:28px 0 35px}
+.spot-pillars>div{background:#eae3d4;border-top:4px solid #d34a32;padding:19px 17px}
+.spot-pillars b{font:10px "DM Mono";letter-spacing:.6px;color:#a53629}
+.spot-pillars p{font-size:13px;line-height:1.7;margin:12px 0 0}
+.spot-article-signoff{font:900 30px/1.1 "Barlow Condensed";color:#d34a32;margin:42px 0 30px!important}
+.spot-article-cta{display:flex;align-items:center;justify-content:space-between;gap:18px;background:#20231f;color:#f3eadd;padding:22px;margin:30px 0}
+.spot-article-cta span{font:10px/1.5 "DM Mono";letter-spacing:1px;max-width:280px}
+.spot-article>.spot-small{font:10px/1.7 "DM Mono";color:#77716a;border-top:1px solid #1d211d44;padding-top:17px;margin-top:30px}
+@media(max-width:720px){.spot-article{margin-top:42px;font-size:15px}.spot-article h3{font-size:30px;margin-top:38px}.spot-pillars{grid-template-columns:1fr}.spot-article-cta{align-items:flex-start;flex-direction:column}}

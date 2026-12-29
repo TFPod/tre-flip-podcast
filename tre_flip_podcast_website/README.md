@@ -15,3 +15,7 @@ Version 7.1 adds Media Session metadata to episode audio players. When a listene
 ## THE SPOT CHECK section
 
 Version update adds a dedicated editorial landing page at `/spot-check/` and a `SPOT CHECK` navigation tab on the homepage. The page is a ready-to-publish weekly briefing shell; it intentionally contains no fabricated news stories. Replace the “First edition in production” feature block with each researched weekly issue and keep source links and verification labels with the published article.
+
+## THE SPOT CHECK — Issue 001
+
+The `/spot-check/` page now contains the S.C.R.T. founding edition, “The Community Deserves a Seat at the Table.” It introduces S.C.R.T., its independent positioning, the first Volume No. 01 roundtable, its three pillars, and the editorial formats. It does not claim official affiliation or that the roundtable represents all players.
