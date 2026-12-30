@@ -19,7 +19,3 @@ Version update adds a dedicated editorial landing page at `/spot-check/` and a `
 ## THE SPOT CHECK — Issue 001
 
 The `/spot-check/` page now contains the S.C.R.T. founding edition, “The Community Deserves a Seat at the Table.” It introduces S.C.R.T., its independent positioning, the first Volume No. 01 roundtable, its three pillars, and the editorial formats. It does not claim official affiliation or that the roundtable represents all players.
-
-
-## THE SPOT CHECK redesign
-The `/spot-check/` page is now a permanent issue archive with a photocopied skate-zine visual system. Issue 001 has its own permanent URL at `/spot-check/issue-001/`. Add future editions as separate folders under `/spot-check/issue-002/`, etc., and add a new cover card to the archive without deleting prior cards.
