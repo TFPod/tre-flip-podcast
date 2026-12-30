@@ -240,6 +240,41 @@
 .spot-standard ul{padding-left:19px}
 .spot-standard li{padding:5px 0}
 .spot-standard .spot-small{font:10px/1.7 "DM Mono";color:var(--muted);border-top:1px solid #1d211d44;padding-top:16px;margin-top:25px}
+
+/* THE SPOT CHECK — magazine-style permanent issue archive */
+.spot-archive{padding:78px 0 92px;background:#e9e2d2}
+.spot-archive-heading{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:36px;border-bottom:2px solid #20231f;padding-bottom:22px}
+.spot-archive-heading h2{font:900 clamp(58px,9vw,104px)/.82 "Barlow Condensed";letter-spacing:-2px;margin:12px 0 0;color:#20231f}
+.spot-archive-heading h2 em{color:#c44732;font-style:normal}
+.spot-archive-heading>p{font:11px/1.7 "DM Mono";color:#55574f;text-align:right;margin:0}
+.spot-mag-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px;align-items:start}
+.spot-mag-card{display:block;color:inherit;text-decoration:none;max-width:520px}
+.spot-mag-cover{position:relative;overflow:hidden;aspect-ratio:4/5;background:#20231f;border:7px solid #20231f;box-shadow:0 9px 22px #20231f24;isolation:isolate}
+.spot-mag-cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.mag-cover-shade{position:absolute;inset:0;background:linear-gradient(180deg,#10120eeb 0%,#10120e66 23%,transparent 49%,#10120eaa 100%);z-index:-1}
+.mag-cover-top{position:absolute;top:4%;left:5%;right:5%;display:flex;flex-direction:column;gap:4px;color:#f1e7d2;text-align:center;text-shadow:0 2px 4px #000}
+.mag-cover-top span{font:700 clamp(7px,1vw,11px) "DM Mono";letter-spacing:1px}
+.mag-cover-top b{font:900 clamp(27px,5vw,54px)/.9 "Barlow Condensed";letter-spacing:-1px}
+.mag-cover-issue{position:absolute;top:4%;right:4%;background:#c44732;color:#f5ebd7;padding:6px 9px;text-align:center;font:9px/1.1 "DM Mono";transform:rotate(4deg)}
+.mag-cover-issue strong{font:900 25px/.95 "Barlow Condensed"}
+.mag-cover-headline{position:absolute;left:5%;right:5%;bottom:17%;color:#f4ead6;text-shadow:0 2px 5px #000;display:flex;flex-direction:column;gap:7px}
+.mag-cover-headline small{font:700 9px "DM Mono";letter-spacing:1px}
+.mag-cover-headline strong{font:900 clamp(31px,5.8vw,64px)/.86 "Barlow Condensed";letter-spacing:-1px}
+.mag-cover-bottom{position:absolute;left:5%;right:5%;bottom:4%;display:flex;justify-content:space-between;align-items:end;color:#f4ead6;border-top:1px solid #f4ead688;padding-top:7px;font:700 8px "DM Mono";letter-spacing:.6px}
+.mag-cover-bottom b{font:900 22px "Barlow Condensed";color:#e15a40}
+.issue-001>img{object-fit:cover}
+.issue-001 .mag-cover-issue{top:auto;right:5%;bottom:5%;background:#c44732}
+.issue-001 .mag-cover-bottom{border:0}
+.spot-mag-meta{padding:16px 3px 0}
+.spot-mag-meta>span{font:10px "DM Mono";letter-spacing:1px;color:#a33d2d}
+.spot-mag-meta h3{font:900 clamp(25px,3.4vw,38px)/.95 "Barlow Condensed";margin:10px 0;color:#20231f}
+.spot-mag-meta p{font-size:13px;color:#5c5b53;margin:0 0 14px}
+.spot-read-link{font:10px "DM Mono";letter-spacing:1px;color:#a33d2d}
+.spot-mag-card:hover .spot-mag-cover{transform:translateY(-4px);box-shadow:0 15px 28px #20231f32}
+.spot-mag-cover{transition:transform .2s ease,box-shadow .2s ease}
+.spot-archive-note{font:10px/1.7 "DM Mono";color:#68645b;border-top:1px solid #20231f44;padding-top:17px;margin-top:48px}
+@media(max-width:720px){.spot-archive{padding:55px 0 65px}.spot-archive-heading{display:block}.spot-archive-heading>p{text-align:left;margin-top:14px}.spot-mag-grid{grid-template-columns:1fr;gap:34px}.spot-mag-card{max-width:460px;margin:0 auto;width:100%}.mag-cover-top b{font-size:42px}.mag-cover-headline strong{font-size:clamp(42px,11vw,58px)}}
+
 @media(max-width:720px){
  .spot-masthead{padding:35px 0 55px}.spot-topline{font-size:8px;gap:15px}.spot-masthead h1{font-size:clamp(90px,24vw,145px);letter-spacing:-3px}.spot-deck-row{grid-template-columns:1fr;gap:18px}.spot-stamp{position:relative;right:auto;bottom:auto;display:inline-block;margin:28px 0 0 8px}.spot-latest{padding:65px 0}.spot-section-head{display:block}.spot-issue-label{display:inline-block;margin-top:18px}.spot-coming{grid-template-columns:1fr}.spot-coming-art{min-height:230px}.spot-coming-art span{font-size:100px}.spot-coming-copy{padding:25px}.spot-format{padding:65px 0}.spot-format-grid{grid-template-columns:1fr 1fr;row-gap:25px}.spot-format-grid article:nth-child(2){border-right:0}.spot-standard{padding:65px 0}.spot-standard-grid{grid-template-columns:1fr;gap:22px}
 }
