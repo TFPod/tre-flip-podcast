@@ -293,3 +293,20 @@
 .spot-article-cta span{font:10px/1.5 "DM Mono";letter-spacing:1px;max-width:280px}
 .spot-article>.spot-small{font:10px/1.7 "DM Mono";color:#77716a;border-top:1px solid #1d211d44;padding-top:17px;margin-top:30px}
 @media(max-width:720px){.spot-article{margin-top:42px;font-size:15px}.spot-article h3{font-size:30px;margin-top:38px}.spot-pillars{grid-template-columns:1fr}.spot-article-cta{align-items:flex-start;flex-direction:column}}
+
+
+/* THE SPOT CHECK — editorial credits and corrections */
+.spot-credits{margin:48px 0 28px;padding:28px 0 0;border-top:2px solid #20231f;color:#3e413b}
+.spot-credits-heading h3{font:900 clamp(32px,4vw,46px)/.95 "Barlow Condensed";color:#20231f;margin:8px 0 24px}
+.spot-credits-heading h3 em{color:#c44732;font-style:normal}
+.spot-credits-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.spot-credits-grid>div{border-top:3px solid #c44732;padding-top:12px}
+.spot-credits h4{font:500 11px "DM Mono";letter-spacing:1px;color:#a33d2d;margin:0 0 13px}
+.spot-credits p,.spot-credits li{font:13px/1.7 "DM Sans";margin:0 0 9px}
+.spot-credits strong{display:block;font-size:10px;line-height:1.5;letter-spacing:.5px;text-transform:uppercase;color:#77716a}
+.spot-credits ul{padding-left:17px;margin:0}
+.spot-credits a{color:#a33d2d;text-decoration:underline;text-underline-offset:3px}
+.spot-corrections{background:#eae3d4;border-left:4px solid #c44732;padding:18px 20px;margin-top:26px}
+.spot-corrections h4{margin-bottom:8px}
+.spot-corrections p:last-child{margin-bottom:0}
+@media(max-width:720px){.spot-credits-grid{grid-template-columns:1fr;gap:18px}.spot-credits{margin-top:38px}.spot-corrections{padding:16px}}
