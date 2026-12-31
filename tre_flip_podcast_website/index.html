@@ -97,6 +97,30 @@
       <a href="#" data-link="instagram" class="platform"><span>04 / INSTAGRAM</span><b>FOLLOW THE SHOW ↗</b></a>
       <a href="#" data-link="tiktok" class="platform"><span>05 / TIKTOK</span><b>FOLLOW THE CLIPS ↗</b></a>
     </div></section>
+    <section class="notifications wrap" id="notifications" aria-labelledby="notifications-title">
+      <div class="notifications-heading"><p class="eyebrow">STAY IN THE LOOP</p><h2 id="notifications-title">GET THE<br><em>GOOD STUFF.</em></h2><p>Choose what you want to hear about. Email updates and browser notifications are separate subscriptions.</p></div>
+      <div class="notifications-panel">
+        <div class="notification-choice">
+          <h3>EMAIL UPDATES</h3><p>Get new episodes and Spot Check articles in your inbox.</p>
+          <form id="notification-email-form">
+            <label for="notification-email">EMAIL ADDRESS</label>
+            <input id="notification-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            <label class="notification-check"><input id="email-episodes" type="checkbox" checked> New podcast episodes</label>
+            <label class="notification-check"><input id="email-articles" type="checkbox" checked> THE SPOT CHECK articles</label>
+            <button class="button dark" type="submit">SIGN UP FOR EMAIL ↗</button>
+          </form>
+          <p class="notification-status" id="email-notification-status" aria-live="polite">Email signup becomes available after the notification service is configured.</p>
+        </div>
+        <div class="notification-choice">
+          <h3>BROWSER NOTIFICATIONS</h3><p>Get a notification on supported devices when a new episode or article drops.</p>
+          <label class="notification-check"><input id="push-episodes" type="checkbox" checked> New podcast episodes</label>
+          <label class="notification-check"><input id="push-articles" type="checkbox" checked> THE SPOT CHECK articles</label>
+          <button class="button gold" id="enable-browser-notifications" type="button" disabled>ENABLE BROWSER ALERTS ↗</button>
+          <button class="notification-text-button" id="disable-browser-notifications" type="button" hidden>TURN OFF BROWSER ALERTS</button>
+          <p class="notification-status" id="push-notification-status" aria-live="polite">Browser alerts are not active until the service URL is configured.</p>
+        </div>
+      </div>
+    </section>
     <section class="contact wrap" id="contact">
       <div><p class="eyebrow">KEEP IN TOUCH</p><h2>GOT SOMETHING<br><em>TO SAY?</em></h2><p>Questions, ideas, guest suggestions, or just want to say what's up? Send a message.</p></div>
       <div class="contact-actions">
