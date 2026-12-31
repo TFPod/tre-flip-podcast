@@ -310,3 +310,24 @@
 .spot-corrections h4{margin-bottom:8px}
 .spot-corrections p:last-child{margin-bottom:0}
 @media(max-width:720px){.spot-credits-grid{grid-template-columns:1fr;gap:18px}.spot-credits{margin-top:38px}.spot-corrections{padding:16px}}
+
+/* Notification preferences */
+.notifications{padding-top:82px;padding-bottom:88px}
+.notifications-heading{max-width:650px;margin-bottom:32px}
+.notifications-heading h2{font:900 clamp(48px,7vw,86px)/.88 "Barlow Condensed";letter-spacing:-1px;margin:12px 0 18px}
+.notifications-heading h2 em{font-style:normal;color:#c44732}
+.notifications-heading>p:last-child{font:15px/1.7 "DM Sans";max-width:540px;color:#55594f}
+.notifications-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:2px solid #20231f;border-bottom:2px solid #20231f}
+.notification-choice{padding:28px 32px 30px 0}
+.notification-choice+ .notification-choice{border-left:1px solid #c9c1b2;padding-left:32px}
+.notification-choice h3{font:800 26px "Barlow Condensed";margin:0 0 8px}
+.notification-choice>p{font:13px/1.6 "DM Sans";color:#5e6059;margin:0 0 20px}
+.notification-choice form{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.notification-choice form>label:first-child{font:500 10px "DM Mono";letter-spacing:1px}
+.notification-choice input[type=email]{width:100%;padding:13px 14px;border:1px solid #a9a294;background:#fffdf7;font:14px "DM Sans"}
+.notification-check{display:flex;align-items:center;gap:9px;font:13px "DM Sans";margin:7px 0}
+.notification-check input{accent-color:#c44732;width:16px;height:16px}
+.notification-choice button:disabled{opacity:.5;cursor:not-allowed}
+.notification-status{font:11px/1.6 "DM Mono";color:#68695f;margin-top:16px}
+.notification-text-button{display:block;border:0;background:none;padding:12px 0;color:#a33d2d;text-decoration:underline;font:11px "DM Mono";cursor:pointer}
+@media(max-width:720px){.notifications{padding-top:58px;padding-bottom:60px}.notifications-panel{grid-template-columns:1fr}.notification-choice{padding:24px 0}.notification-choice+.notification-choice{border-left:0;border-top:1px solid #c9c1b2;padding:24px 0}}
