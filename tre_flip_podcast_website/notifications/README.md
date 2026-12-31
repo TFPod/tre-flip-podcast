@@ -7,7 +7,8 @@ A separate Cloudflare Worker handles the RSS Cron Trigger and notification API. 
 
 ## Worker configuration
 - D1 binding: `DB`; create the database and apply `migrations/0001_notifications.sql`.
-- Set `PUBLIC_SITE_URL` to the exact HTTPS origin of the podcast website (CORS allowlist).\n- Set `NOTIFICATION_WORKER_URL` to the Worker HTTPS origin after deployment; confirmation and unsubscribe links must point to the Worker, not the Pages site.
+- Set `PUBLIC_SITE_URL` to the exact HTTPS origin of the podcast website (CORS allowlist).
+- Set `NOTIFICATION_WORKER_URL` to the Worker HTTPS origin after deployment; confirmation and unsubscribe links must point to the Worker, not the Pages site.
 - Secrets: `PODCAST_RSS_URL`, `NOTIFY_TOKEN_SECRET`, `NOTIFY_ADMIN_TOKEN`, `RESEND_API_KEY`, `NOTIFY_FROM`, `DISCORD_WEBHOOK_URL`, `VAPID_PRIVATE_KEY`.
 - Variables: `VAPID_PUBLIC_KEY`, `VAPID_SUBJECT` (a mailto: contact or HTTPS origin).
 - The VAPID private key must stay in Worker secrets. Never put it in website JavaScript or GitHub.
