@@ -61,7 +61,7 @@ async function publishEvent(env,event) {
   const pref=event.type==="episode"?"wants_episodes":"wants_articles";
   const subs=await env.DB.prepare("SELECT id,email FROM notification_subscribers WHERE status='active' AND "+pref+"=1").all();
   for(const s of subs.results||[]){
-    const token=await makeToken(env,s.id),u=new URL("/api/notifications/unsubscribe",env.PUBLIC_SITE_URL);u.searchParams.set("id",s.id);u.searchParams.set("token",token);
+    const token=await makeToken(env,s.id),u=new URL("/api/notifications/unsubscribe",env.NOTIFICATION_WORKER_URL);u.searchParams.set("id",s.id);u.searchParams.set("token",token);
     try{await recordDelivery(env,event.key,s.id,"email",await sendEmail(env,s.email,event,u.toString()));}
     catch(e){console.error("Email delivery failed",e);await recordDelivery(env,event.key,s.id,"email","failed","email_failed");}
   }
@@ -92,12 +92,12 @@ async function pollFeed(env) {
 async function handleSubscribe(request,env){
   const d=await request.json().catch(()=>null);
   if(!d||typeof d.email!=="string"||d.email.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email))return json({error:"Enter a valid email address."},400);
-  if(!env.RESEND_API_KEY||!env.NOTIFY_FROM)return json({error:"Email signup is not enabled yet."},503);
+  if(!env.RESEND_API_KEY||!env.NOTIFY_FROM||!env.NOTIFICATION_WORKER_URL)return json({error:"Email signup is not configured yet."},503);
   const episodes=d.episodes===false?0:1,articles=d.articles===false?0:1;if(!episodes&&!articles)return json({error:"Choose at least one update type."},400);
   const email=d.email.trim().toLowerCase();\n  const existing=await env.DB.prepare("SELECT id FROM notification_subscribers WHERE email=?").bind(email).first();\n  const id=existing?.id||crypto.randomUUID();\n  const confirm=hex(crypto.getRandomValues(new Uint8Array(32))),hash=await digest(confirm),unsub=await makeToken(env,id);
   await env.DB.prepare("INSERT INTO notification_subscribers (id,email,status,wants_episodes,wants_articles,confirm_token_hash,unsubscribe_token_hash) VALUES (?,?,'pending',?,?,?,?) ON CONFLICT(email) DO UPDATE SET status='pending',wants_episodes=excluded.wants_episodes,wants_articles=excluded.wants_articles,confirm_token_hash=excluded.confirm_token_hash,unsubscribe_token_hash=excluded.unsubscribe_token_hash")
     .bind(id,email,episodes,articles,hash,await digest(unsub)).run();
-  const u=new URL("/api/notifications/confirm",env.PUBLIC_SITE_URL);u.searchParams.set("token",confirm);
+  const u=new URL("/api/notifications/confirm",env.NOTIFICATION_WORKER_URL);u.searchParams.set("token",confirm);
   const r=await fetch("https://api.resend.com/emails",{method:"POST",headers:{authorization:"Bearer "+env.RESEND_API_KEY,"content-type":"application/json"},body:JSON.stringify({from:env.NOTIFY_FROM,to:[email],subject:"Confirm your Tre Flip Podcast updates",html:"<p>Confirm your email updates:</p><p><a href=\""+escapeHtml(u.toString())+"\">Confirm subscription</a></p>",text:"Confirm your subscription: "+u})});
   if(!r.ok)return json({error:"Confirmation email could not be sent. Please try again later."},503);
   return json({message:"Check your inbox to confirm your subscription."});
