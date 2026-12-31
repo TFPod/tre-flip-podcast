@@ -91,7 +91,75 @@
     } catch (_) {}
   }
 
-  const esc = s => String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  // Notification signup is opt-in and stays inactive until a Worker URL is configured.
+  const apiBase = String(cfg.notificationsApiUrl || "").replace(/\\/$/, "");
+  const emailForm = document.getElementById("notification-email-form");
+  const emailStatus = document.getElementById("email-notification-status");
+  const pushStatus = document.getElementById("push-notification-status");
+  const pushButton = document.getElementById("enable-browser-notifications");
+  const disablePushButton = document.getElementById("disable-browser-notifications");
+  async function notificationRequest(path, options = {}) {
+    const response = await fetch(apiBase + path, { ...options, headers: { "content-type":"application/json", ...(options.headers || {}) } });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || "Notification request failed.");
+    return data;
+  }
+  if (emailForm) {
+    emailForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      const episodes=document.getElementById("email-episodes").checked;
+      const articles=document.getElementById("email-articles").checked;
+      if(!episodes&&!articles){emailStatus.textContent="Choose at least one update type.";return;}
+      if(!apiBase){emailStatus.textContent="Email signup is not configured yet.";return;}
+      const submit=emailForm.querySelector("button");submit.disabled=true;
+      try{
+        const data=await notificationRequest("/api/notifications/subscribe",{method:"POST",body:JSON.stringify({email:document.getElementById("notification-email").value,episodes,articles})});
+        emailStatus.textContent=data.message||"Check your inbox to confirm.";
+      }catch(error){emailStatus.textContent=error.message;}
+      finally{submit.disabled=false;}
+    });
+  }
+  function base64UrlBytes(value){
+    const padded=value.replace(/-/g,"+").replace(/_/g,"/")+"=".repeat((4-value.length%4)%4);
+    return Uint8Array.from(atob(padded),c=>c.charCodeAt(0));
+  }
+  if (pushButton) {
+    const supported="serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+    pushButton.disabled=!apiBase||!supported;
+    if(!supported)pushStatus.textContent="This browser does not support web push notifications.";
+    else if(!apiBase)pushStatus.textContent="Browser alerts are not configured yet.";
+    pushButton.addEventListener("click",async()=>{
+      const episodes=document.getElementById("push-episodes").checked,articles=document.getElementById("push-articles").checked;
+      if(!episodes&&!articles){pushStatus.textContent="Choose at least one update type.";return;}
+      pushButton.disabled=true;
+      try{
+        const config=await notificationRequest("/api/notifications/push-config");
+        if(!config.publicKey)throw new Error("Browser notifications are not configured yet.");
+        const permission=await Notification.requestPermission();
+        if(permission!=="granted")throw new Error("Notification permission was not granted.");
+        const registration=await navigator.serviceWorker.register("/sw.js");
+        const subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:base64UrlBytes(config.publicKey)});
+        await notificationRequest("/api/notifications/push-subscribe",{method:"POST",body:JSON.stringify({subscription:subscription.toJSON(),episodes,articles})});
+        pushStatus.textContent="Browser notifications are enabled.";
+        disablePushButton.hidden=false;
+      }catch(error){pushStatus.textContent=error.message;}
+      finally{pushButton.disabled=false;}
+    });
+    disablePushButton.addEventListener("click",async()=>{
+      try{
+        const registration=await navigator.serviceWorker.getRegistration("/");
+        const subscription=await registration?.pushManager.getSubscription();
+        if(subscription){
+          await notificationRequest("/api/notifications/push-unsubscribe",{method:"POST",body:JSON.stringify({endpoint:subscription.endpoint})});
+          await subscription.unsubscribe();
+        }
+        pushStatus.textContent="Browser notifications are turned off.";
+        disablePushButton.hidden=true;
+      }catch(error){pushStatus.textContent=error.message;}
+    });
+  }
+\n  const esc = s => String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const slugify = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,70);
   function featuredCard(item) {
     if (!featured) return;
