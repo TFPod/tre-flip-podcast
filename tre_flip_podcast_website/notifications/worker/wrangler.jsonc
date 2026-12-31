@@ -5,8 +5,8 @@
   "compatibility_date": "2026-12-31",
   "d1_databases": [{
     "binding": "DB",
-    "database_name": "REPLACE_WITH_YOUR_D1_DATABASE_NAME",
-    "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+    "database_name": "tre-flip-notifications",
+    "database_id": "2b64b4d4-d364-4148-acd1-83a45d2bfd18"
   }],
   "triggers": { "crons": ["*/15 * * * *"] }
 }
