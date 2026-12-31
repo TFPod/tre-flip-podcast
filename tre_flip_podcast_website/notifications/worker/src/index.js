@@ -9,8 +9,9 @@ const escapeHtml = value => String(value || "").replace(/[&<>"']/g, c => ({"&":"
 function corsHeaders(request, env) {
   const origin = request.headers.get("origin");
   const allowed = env.PUBLIC_SITE_URL ? new URL(env.PUBLIC_SITE_URL).origin : "";
+  const previewAllowed = origin === "https://feature-notifications-founda.tre-flip-podcast.pages.dev";
   const headers = { "vary":"Origin", "access-control-allow-methods":"GET, POST, OPTIONS", "access-control-allow-headers":"Content-Type, Authorization", "access-control-max-age":"86400" };
-  if (origin && origin === allowed) headers["access-control-allow-origin"] = origin;
+  if (origin && (origin === allowed || previewAllowed)) headers["access-control-allow-origin"] = origin;
   return headers;
 }
 function withCors(response, request, env) {
@@ -154,6 +155,6 @@ async function route(request,env){
   return plain("Not found.",404);
 }
 export default {
- async fetch(request,env){const origin=request.headers.get("origin");if(origin&&env.PUBLIC_SITE_URL&&origin!==new URL(env.PUBLIC_SITE_URL).origin)return withCors(json({error:"Origin not allowed."},403),request,env);return withCors(await route(request,env),request,env);},
+ async fetch(request,env){const origin=request.headers.get("origin");const allowed=env.PUBLIC_SITE_URL?new URL(env.PUBLIC_SITE_URL).origin:"";const previewAllowed=origin==="https://feature-notifications-founda.tre-flip-podcast.pages.dev";if(origin&&origin!==allowed&&!previewAllowed)return withCors(json({error:"Origin not allowed."},403),request,env);return withCors(await route(request,env),request,env);},
  async scheduled(controller,env,ctx){ctx.waitUntil(pollFeed(env));}
 };

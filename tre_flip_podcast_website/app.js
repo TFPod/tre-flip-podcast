@@ -93,7 +93,7 @@
 
 
   // Notification signup is opt-in and stays inactive until a Worker URL is configured.
-  const apiBase = String(cfg.notificationsApiUrl || "").replace(/\\/$/, "");
+  const apiBase = String(cfg.notificationsApiUrl || "").replace(/\/$/, "");
   const emailForm = document.getElementById("notification-email-form");
   const emailStatus = document.getElementById("email-notification-status");
   async function notificationRequest(path, options = {}) {
