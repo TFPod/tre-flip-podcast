@@ -3,7 +3,8 @@
   Settings → Variables and Secrets → PODCAST_RSS_URL
 */
 window.TRE_FLIP_CONFIG = {
-  rssUrl: "configured-in-cloudflare",\n  notificationsApiUrl: "", // Set after the separate Worker is deployed and its URL is verified.
+  rssUrl: "configured-in-cloudflare",
+  notificationsApiUrl: "", // Set after the separate Worker is deployed and its URL is verified.
   links: {
     spotify: "https://open.spotify.com/show/1WILePxkGx3Kn3sBruq7rj?si=3b3c2e6951c246a7",
     apple: "https://podcasts.apple.com/us/podcast/the-tre-flip-podcast/id6812949145",
