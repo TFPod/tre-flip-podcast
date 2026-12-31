@@ -91,6 +91,32 @@
     } catch (_) {}
   }
 
+
+  // Notification signup is opt-in and stays inactive until a Worker URL is configured.
+  const apiBase = String(cfg.notificationsApiUrl || "").replace(/\/$/, "");
+  const emailForm = document.getElementById("notification-email-form");
+  const emailStatus = document.getElementById("email-notification-status");
+  async function notificationRequest(path, options = {}) {
+    const response = await fetch(apiBase + path, { ...options, headers: { "content-type":"application/json", ...(options.headers || {}) } });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || "Notification request failed.");
+    return data;
+  }
+  if (emailForm) {
+    emailForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      const episodes=document.getElementById("email-episodes").checked;
+      const articles=document.getElementById("email-articles").checked;
+      if(!episodes&&!articles){emailStatus.textContent="Choose at least one update type.";return;}
+      if(!apiBase){emailStatus.textContent="Email signup is not configured yet.";return;}
+      const submit=emailForm.querySelector("button");submit.disabled=true;
+      try{
+        const data=await notificationRequest("/api/notifications/subscribe",{method:"POST",body:JSON.stringify({email:document.getElementById("notification-email").value,episodes,articles})});
+        emailStatus.textContent=data.message||"Check your inbox to confirm.";
+      }catch(error){emailStatus.textContent=error.message;}
+      finally{submit.disabled=false;}
+    });
+  }
   const esc = s => String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const slugify = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,70);
   function featuredCard(item) {

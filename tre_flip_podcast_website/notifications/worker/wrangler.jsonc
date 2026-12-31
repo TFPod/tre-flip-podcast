@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tre-flip-notifications",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-31",
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "tre-flip-notifications",
+    "database_id": "2b64b4d4-d364-4148-acd1-83a45d2bfd18"
+  }],
+  "triggers": { "crons": ["*/15 * * * *"] }
+}
